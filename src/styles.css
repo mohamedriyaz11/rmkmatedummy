@@ -135,6 +135,14 @@ h4 { font-size: var(--lead); line-height: 1.3; }
   text-wrap: balance;
 }
 
+.cover-copy > p {
+  max-width: 48ch;
+  margin-top: .7rem;
+  color: #e0e8dd;
+  font-size: clamp(1.125rem, 1.02rem + .25vw, 1.25rem);
+  text-wrap: pretty;
+}
+
 .event-facts {
   display: flex;
   flex-wrap: wrap;
@@ -470,9 +478,10 @@ h4 { font-size: var(--lead); line-height: 1.3; }
 .footer-links svg { width: .95rem; height: .95rem; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cover h1, .event-facts li { animation: paper-in .6s ease both; }
-  .event-facts li:first-child { animation-delay: 70ms; }
-  .event-facts li:last-child { animation-delay: 140ms; }
+  .cover h1, .cover-copy > p, .event-facts li { animation: paper-in .6s ease both; }
+  .cover-copy > p { animation-delay: 70ms; }
+  .event-facts li:first-child { animation-delay: 140ms; }
+  .event-facts li:last-child { animation-delay: 190ms; }
   .cover-image img { animation: photo-settle 1.35s ease-out both; }
   .page-panel:not([hidden]) .panel-heading,
   .page-panel:not([hidden]) .roster-heading,

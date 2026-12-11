@@ -104,6 +104,7 @@ function App() {
         <div className="frame cover-layout">
           <div className="cover-copy">
             <h1>RMKMATE 2027</h1>
+            <p>4th international conference on Research Methodologies in Knowledge Management, Artificial Intelligence &amp; Telecommunication Engineering</p>
             <ul className="event-facts" aria-label="Conference date and venue">
               <li><CalendarDays aria-hidden="true" /> <DatePlaceholder /></li>
               <li><MapPin aria-hidden="true" /> <span>R.M.K. Engineering College, Chennai</span></li>

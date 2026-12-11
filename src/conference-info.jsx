@@ -105,7 +105,7 @@ export function Contact() {
         />
         <div>
           <h3 id="contact-name">{contactChair.name}</h3>
-          <p>{contactChair.title} · RMKMATE 2023</p>
+          <p>{contactChair.title} · RMKMATE 2027</p>
           <a className="action" href="mailto:rmkmate@rmkec.ac.in">
             <Mail aria-hidden="true" /> rmkmate@rmkec.ac.in
           </a>
