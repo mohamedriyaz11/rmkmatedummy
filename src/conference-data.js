@@ -1,3 +1,5 @@
+export const conferenceName = "RMKMATE'27"
+
 export const leadership = [
   {
     "name": "Thiru. R.S. Munirathinam",

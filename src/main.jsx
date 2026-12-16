@@ -6,8 +6,8 @@ import {
 } from 'lucide-react'
 import '@fontsource-variable/manrope'
 import '@fontsource/stix-two-text/latin-400.css'
-import { advisory, chairs, keynotes, leadership, organizers, tracks } from './conference-data.js'
-import { Contact, DatePlaceholder, ImportantDates, Publications, Venue } from './conference-info.jsx'
+import { advisory, chairs, conferenceName, keynotes, leadership, organizers, tracks } from './conference-data.js'
+import { Contact, DeadlineList, ImportantDates, Publications, Venue } from './conference-info.jsx'
 import './styles.css'
 
 const asset = import.meta.env.BASE_URL
@@ -85,7 +85,7 @@ function App() {
       }}>Skip to conference tabs</a>
       <header className="site-header" ref={mastheadRef} tabIndex={-1}>
         <div className="frame masthead">
-          <a className="brand" href="./" aria-label="RMKMATE 2027 home">
+          <a className="brand" href="./" aria-label={`${conferenceName} home`}>
             <img src={`${asset}rmk-crest.webp`} alt="" width="42" height="48" />
             <span><strong>RMKMATE</strong><span>IEEE International Conference</span></span>
           </a>
@@ -103,10 +103,13 @@ function App() {
       <div className="cover">
         <div className="frame cover-layout">
           <div className="cover-copy">
-            <h1>RMKMATE 2027</h1>
+            <h1>{conferenceName}</h1>
             <p>4th international conference on Research Methodologies in Knowledge Management, Artificial Intelligence &amp; Telecommunication Engineering</p>
             <ul className="event-facts" aria-label="Conference date and venue">
-              <li><CalendarDays aria-hidden="true" /> <DatePlaceholder /></li>
+              <li>
+                <CalendarDays aria-hidden="true" />
+                <span><time dateTime="2027-09-15">September 15</time> &amp; <time dateTime="2027-09-16">16, 2027</time></span>
+              </li>
               <li><MapPin aria-hidden="true" /> <span>R.M.K. Engineering College, Chennai</span></li>
             </ul>
           </div>
@@ -156,7 +159,7 @@ function App() {
 
       <footer className="footer">
         <div className="frame footer-layout">
-          <div><strong>RMKMATE 2027</strong><p>R.M.K. Engineering College, Chennai</p></div>
+          <div><strong>{conferenceName}</strong><p>R.M.K. Engineering College, Chennai</p></div>
           <div className="footer-links">
             <a href="mailto:rmkmate@rmkec.ac.in">rmkmate@rmkec.ac.in</a>
             <button type="button" onClick={() => {
@@ -280,7 +283,7 @@ function Keynote() {
       <section className="lineup-status" aria-labelledby="lineup-2027">
         <Clock3 aria-hidden="true" />
         <div>
-          <h3 id="lineup-2027">RMKMATE 2027</h3>
+          <h3 id="lineup-2027">{conferenceName}</h3>
           <p>The 2027 keynote lineup will be announced soon.</p>
         </div>
       </section>
@@ -314,12 +317,6 @@ function PortalLink({ children, className }) {
   )
 }
 
-const deadlines = [
-  'Full Paper Submission Deadline',
-  'Notification of Acceptance',
-  'Last Date for Registration',
-]
-
 const fees = [
   ['Indian Delegates', 'INR 9,000', 'INR 10,000'],
   ['Foreign Delegates', 'USD 150', 'USD 175'],
@@ -343,14 +340,7 @@ function Submission() {
 
       <section aria-labelledby="dates-title">
         <h3 id="dates-title">Important Dates</h3>
-        <dl className="deadline-list">
-          {deadlines.map((label) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd><DatePlaceholder /></dd>
-            </div>
-          ))}
-        </dl>
+        <DeadlineList />
       </section>
 
       <section className="panel-section submit-panel" aria-labelledby="submit-title">

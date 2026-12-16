@@ -1,10 +1,14 @@
 import React from 'react'
 import { ArrowUpRight, Mail } from 'lucide-react'
-import { chairs } from './conference-data.js'
+import { chairs, conferenceName } from './conference-data.js'
+
+const deadlines = {
+  submission: { label: 'Full Paper Submission Deadline', date: '28-05-2027', isoDate: '2027-05-28' },
+  acceptance: { label: 'Notification of Acceptance', date: '27-08-2027', isoDate: '2027-08-27' },
+  registration: { label: 'Last Date for Registration', date: '2-09-2027', isoDate: '2027-09-02' },
+}
 
 const archivePortal = 'https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FRMKMATE2023'
-const ieeeListing = 'https://conferences.ieee.org/conferences_events/conferences/search?q=rmkmate&virtualflag=B&virtualConfReadOnly=N'
-const ieeeProceedings = 'https://ieeexplore.ieee.org/xpl/conhome/10368386/proceeding'
 const mapLink = 'https://www.google.com/maps/search/?api=1&query=R.M.K.+Engineering+College+Kavaraipettai'
 const mapEmbed = 'https://maps.google.com/maps?output=embed&q=R.M.K.+Engineering+College%2C+Kavaraipettai%2C+Tamil+Nadu&z=14'
 const contactChair = chairs.find(({ name }) => name === 'Dr. S. Neelakandan')
@@ -17,8 +21,27 @@ function ExternalLink({ href, children }) {
   )
 }
 
-export function DatePlaceholder() {
+function DatePlaceholder() {
   return <><span aria-hidden="true">-</span><span className="visually-hidden">Date unavailable</span></>
+}
+
+function DeadlineRow({ deadline, label = deadline.label }) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd><time dateTime={deadline.isoDate}>{deadline.date}</time></dd>
+    </div>
+  )
+}
+
+export function DeadlineList() {
+  return (
+    <dl className="deadline-list">
+      {Object.values(deadlines).map((deadline) => (
+        <DeadlineRow key={deadline.label} deadline={deadline} />
+      ))}
+    </dl>
+  )
 }
 
 export function ImportantDates() {
@@ -26,18 +49,18 @@ export function ImportantDates() {
     <>
       <div className="panel-heading">
         <h2>Important Dates</h2>
-        <p>RMKMATE 2023 archive</p>
+        <p>{conferenceName}</p>
       </div>
       <div className="dates-layout">
-        <dl className="archive-dates" aria-label="RMKMATE 2023 deadlines">
-          <div><dt>Paper Submission Closes on</dt><dd><DatePlaceholder /></dd></div>
+        <dl className="archive-dates" aria-label={`${conferenceName} deadlines`}>
+          <DeadlineRow deadline={deadlines.submission} label="Paper Submission Closes on" />
           <div><dt>Camera Ready Paper</dt><dd><DatePlaceholder /></dd></div>
-          <div><dt>Notification of Acceptance</dt><dd><DatePlaceholder /></dd></div>
-          <div><dt>Registration</dt><dd className="registration-closed">Closed</dd></div>
+          <DeadlineRow deadline={deadlines.acceptance} />
+          <DeadlineRow deadline={deadlines.registration} label="Registration" />
         </dl>
         <section className="info-card" aria-labelledby="archive-portal-title">
           <h3 id="archive-portal-title">Submission Link</h3>
-          <ExternalLink href={archivePortal}>Microsoft CMT · RMKMATE 2023</ExternalLink>
+          <ExternalLink href={archivePortal}>Microsoft CMT · RMKMATE 2023 archive</ExternalLink>
         </section>
       </div>
     </>
@@ -46,20 +69,10 @@ export function ImportantDates() {
 
 export function Publications() {
   return (
-    <>
-      <div className="panel-heading">
-        <h2>Publications</h2>
-        <p>RMKMATE 2023 archive</p>
-      </div>
-      <section className="info-card publication-card" aria-labelledby="ieee-xplore-title">
-        <h3 id="ieee-xplore-title">IEEE Xplore</h3>
-        <p>All the registered and presented papers will be recommended for publication in the IEEE Digital Library and will be indexed in Scopus.</p>
-        <div className="publication-links">
-          <ExternalLink href={ieeeProceedings}>View 2023 Proceedings</ExternalLink>
-          <a href={ieeeListing} target="_blank" rel="noopener noreferrer">Original IEEE Approval Link</a>
-        </div>
-      </section>
-    </>
+    <div className="panel-heading">
+      <h2>Publications</h2>
+      <p>will be updated soon</p>
+    </div>
   )
 }
 
@@ -105,7 +118,7 @@ export function Contact() {
         />
         <div>
           <h3 id="contact-name">{contactChair.name}</h3>
-          <p>{contactChair.title} · RMKMATE 2027</p>
+          <p>{contactChair.title} · {conferenceName}</p>
           <a className="action" href="mailto:rmkmate@rmkec.ac.in">
             <Mail aria-hidden="true" /> rmkmate@rmkec.ac.in
           </a>
