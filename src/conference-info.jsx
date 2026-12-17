@@ -54,7 +54,7 @@ export function ImportantDates() {
       <div className="dates-layout">
         <dl className="archive-dates" aria-label={`${conferenceName} deadlines`}>
           <DeadlineRow deadline={deadlines.submission} label="Paper Submission Closes on" />
-          <div><dt>Camera Ready Paper</dt><dd><DatePlaceholder /></dd></div>
+          <div><dt>Camera Ready Paper</dt><dd><time dateTime="2027-09-05">05-09-2027</time></dd></div>
           <DeadlineRow deadline={deadlines.acceptance} />
           <DeadlineRow deadline={deadlines.registration} label="Registration" />
         </dl>
