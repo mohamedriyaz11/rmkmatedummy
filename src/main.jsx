@@ -108,7 +108,7 @@ function App() {
             <ul className="event-facts" aria-label="Conference date and venue">
               <li>
                 <CalendarDays aria-hidden="true" />
-                <span><time dateTime="2027-09-15">September 15</time> &amp; <time dateTime="2027-09-16">16, 2027</time></span>
+                <span><time dateTime="2027-08-11">August 11</time> &amp; <time dateTime="2027-08-12">12, 2027</time></span>
               </li>
               <li><MapPin aria-hidden="true" /> <span>R.M.K. Engineering College, Chennai</span></li>
             </ul>

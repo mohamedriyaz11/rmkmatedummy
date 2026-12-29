@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { ArrowUpRight, Mail } from 'lucide-react'
 import { chairs, conferenceName } from './conference-data.js'
 
 const deadlines = {
   submission: { label: 'Full Paper Submission Deadline', date: '28-05-2027', isoDate: '2027-05-28' },
-  acceptance: { label: 'Notification of Acceptance', date: '27-08-2027', isoDate: '2027-08-27' },
-  registration: { label: 'Last Date for Registration', date: '2-09-2027', isoDate: '2027-09-02' },
+  acceptance: { label: 'Notification of Acceptance', date: '25-07-2027', isoDate: '2027-07-25' },
+  registration: { label: 'Last Date for Registration', date: '02-08-2027', isoDate: '2027-08-02' },
 }
 
 const archivePortal = 'https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FRMKMATE2023'
@@ -25,11 +25,29 @@ function DatePlaceholder() {
   return <><span aria-hidden="true">-</span><span className="visually-hidden">Date unavailable</span></>
 }
 
-function DeadlineRow({ deadline, label = deadline.label }) {
+const cameraReady = { label: 'Camera Ready Paper', date: '20-07-2027', isoDate: '2027-07-20' }
+const dayMs = 86_400_000
+const indiaOffsetMs = 330 * 60_000
+
+function conferenceDay() {
+  return Math.floor((Date.now() + indiaOffsetMs) / dayMs)
+}
+
+function remainingTime(isoDate, today) {
+  const days = Date.parse(isoDate) / dayMs - today
+  if (days < 0) return 'Date passed'
+  if (days === 0) return 'Today'
+  return days === 1 ? '1 day left' : `${days} days left`
+}
+
+function DeadlineRow({ deadline, label = deadline.label, today }) {
   return (
     <div>
       <dt>{label}</dt>
-      <dd><time dateTime={deadline.isoDate}>{deadline.date}</time></dd>
+      <dd>
+        <time dateTime={deadline.isoDate}>{deadline.date}</time>
+        {today != null && <small>{remainingTime(deadline.isoDate, today)}</small>}
+      </dd>
     </div>
   )
 }
@@ -45,6 +63,13 @@ export function DeadlineList() {
 }
 
 export function ImportantDates() {
+  const [today, setToday] = useState(conferenceDay)
+  useEffect(() => {
+    const midnight = (today + 1) * dayMs - indiaOffsetMs
+    const timer = setTimeout(() => setToday(conferenceDay()), midnight - Date.now())
+    return () => clearTimeout(timer)
+  }, [today])
+
   return (
     <>
       <div className="panel-heading">
@@ -53,10 +78,10 @@ export function ImportantDates() {
       </div>
       <div className="dates-layout">
         <dl className="archive-dates" aria-label={`${conferenceName} deadlines`}>
-          <DeadlineRow deadline={deadlines.submission} label="Paper Submission Closes on" />
-          <div><dt>Camera Ready Paper</dt><dd><time dateTime="2027-09-05">05-09-2027</time></dd></div>
-          <DeadlineRow deadline={deadlines.acceptance} />
-          <DeadlineRow deadline={deadlines.registration} label="Registration" />
+          <DeadlineRow today={today} deadline={deadlines.submission} label="Paper Submission Closes on" />
+          <DeadlineRow today={today} deadline={cameraReady} />
+          <DeadlineRow today={today} deadline={deadlines.acceptance} />
+          <DeadlineRow today={today} deadline={deadlines.registration} label="Registration" />
         </dl>
         <section className="info-card" aria-labelledby="archive-portal-title">
           <h3 id="archive-portal-title">Submission Link</h3>
